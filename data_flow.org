@@ -1,0 +1,68 @@
+#+TITLE: Project Documentation: Sentiment Analysis - Data Flow
+#+AUTHOR: Michał Janiga
+
+* Project Data Flow Visualization
+
+The following diagram illustrates the purpose and architecture of the project: from downloading raw data, through the preparation process in the ~prepare_data.R~ script, to the final generation of the report in HTML format using RMarkdown.
+
+#+begin_src plantuml :file workflow.svg :exports both
+@startuml
+
+node "External Sources" {
+    [CDSCorpus] as raw_data
+    [Sentiment Dictionary] as raw_dict
+}
+
+package "Stage 1: Preparation (prepare_data.R)" #DDEEFF {
+    [Data Download] --> [Merging and Cleaning (stringr)]
+    [Merging and Cleaning (stringr)] --> [ID/Date/Type Transformation]
+}
+
+raw_data --> [Data Download]
+
+folder "Local Database (data/)" #FFFFAA {
+    database "data.csv" as main_csv
+    database "sentiment_dict.csv" as dict_csv
+    database "stop_words.csv" as stop_csv
+}
+
+[ID/Date/Type Transformation] --> main_csv
+[raw_dict] --> dict_csv
+
+package "Stage 2: Reporting (raport.Rmd)" #DDFFDD {
+    [Tokenization (tidytext)] --> [Filtering (stop words)]
+    [Filtering (stop words)] --> [Sentiment Analysis]
+
+    node "Visualizations (ggplot2)" {
+        [Word Cloud]
+        [Histograms]
+    }
+}
+
+main_csv --> [Tokenization (tidytext)]
+dict_csv --> [Sentiment Analysis]
+stop_csv --> [Filtering (stop words)]
+
+[Sentiment Analysis] --> [Word Cloud]
+[Sentiment Analysis] --> [Histograms]
+
+cloud "Final Report" {
+    [raport.html] as final_output
+}
+
+[Word Cloud] --> final_output
+[Histograms] --> final_output
+
+@enduml
+#+end_src
+
+#+RESULTS:
+[[file:workflow.svg]]
+
+* Process Description
+
+1. *Data Initialization*: The script downloads /train/, /test/, and /trial/ datasets from a remote repository.
+2. *Transformation*: Data is cleaned using the ~stringr~ package (removing punctuation, digits, case normalization).
+3. *Saving*: Cleaned data and auxiliary dictionaries are saved in CSV format in the ~data/~ folder.
+4. *Analysis*: The RMarkdown report performs "tidy" tokenization and joins words with the sentiment dictionary.
+5. *Result*: The user receives an interactive HTML report with a word cloud, where colors represent emotional valence (positive/negative).

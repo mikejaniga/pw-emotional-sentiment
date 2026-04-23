@@ -1,0 +1,55 @@
+#+TITLE: Sentiment Analysis and Word Map Project
+#+AUTHOR: Michał Janiga
+
+* Overview
+
+This project implements a complete text data processing pipeline for sentiment analysis and visualization. It includes data collection from the CDSCorpus, data cleaning, sentiment analysis using dictionaries, and generating a report with word clouds and frequency histograms.
+
+* Workflow
+
+The following diagram illustrates the project architecture and data flow:
+
+[[file:workflow.svg]]
+
+* Project Structure
+
+- ~prepare_data.R~: R script for downloading, merging, and cleaning raw data.
+- ~raport.Rmd~: RMarkdown document for tokenization, sentiment analysis, and visualization.
+- ~data_flow.org~: Documentation of the data flow and workflow visualization source.
+- ~task.org~: Project requirements and progress tracking.
+- ~data/~: Directory containing processed data files (~data.csv~, ~sentiment_dict.csv~, ~stop_words.csv~).
+- ~docs/~: Directory for generated documentation and reports.
+
+* Requirements
+
+The project uses the following R packages:
+- ~tidyverse~ (including ~stringr~, ~lubridate~, ~ggplot2~)
+- ~tidytext~
+- ~ggwordcloud~
+
+* How to Run
+
+1. *Prepare Data*: Run the ~prepare_data.R~ script to download and process the raw data.
+   #+begin_src R
+   source("prepare_data.R")
+   #+end_src
+   This will create the necessary files in the ~data/~ directory.
+
+2. *Generate Report*: Render the ~raport.Rmd~ file to generate the final HTML report.
+   You can do this in RStudio or using the ~quarto~ or ~rmarkdown~ package:
+   #+begin_src bash
+   quarto render raport.Rmd
+   #+end_src
+   or
+   #+begin_src R
+   rmarkdown::render("raport.Rmd")
+   #+end_src
+
+* Features
+
+- *Data Cleaning*: Uses ~stringr~ for robust text normalization.
+- *Sentiment Analysis*: Based on a custom sentiment dictionary.
+- *Visualizations*:
+  - Word Clouds with sentiment-based coloring.
+  - Frequency Histograms.
+- *Filtering*: Support for filtering by date intervals and data types.

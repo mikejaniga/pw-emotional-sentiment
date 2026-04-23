@@ -1,0 +1,30 @@
+* Task
+Prepare an RMarkdown document (export to HTML format) for visualizing
+word maps, frequency histograms, and sentiment analysis.
+Example visualizations:
+https://towardsdatascience.com/create-a-word-cloud-with-r-bde3e7422e8a
+
+Requirements:
+1. Use the tidyverse package (use the stringr package instead of
+e.g., the gsub function)
+2. Input data in the form of a single rds/csv/xlsx file containing n
+rows and 4 columns: ID, text, date, type
+3. Use the data from:
+http://git.nlp.ipipan.waw.pl/Scwad/SCWAD-CDSCorpus/tree/master/CDSCorpus
+and adapt it to the requirements in point 2.
+4. Appropriately clean the text data
+from the text column
+5. Enable creating visualizations for data coming
+from different time intervals (date column) and belonging to
+selected types (type column)
+6. Design sentiment analysis (e.g., based on
+dictionaries) and allow changing the color of displayed words
+depending on the sentiment they are associated with.
+
+* Progress [6/6]
+- [X] ad. 1
+- [X] ad. 2
+- [X] ad. 3
+- [X] ad. 4
+- [X] ad. 5
+- [X] ad. 6
