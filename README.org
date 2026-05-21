@@ -5,6 +5,8 @@
 
 This project implements a complete text data processing pipeline for sentiment analysis and visualization. It includes data collection from the CDSCorpus, data cleaning, sentiment analysis using dictionaries, and generating a report with word clouds and frequency histograms.
 
+The report can be reached at [[https://mikejaniga.github.io/pw-emotional-sentiment/][this link]].
+
 * Workflow
 
 The following diagram illustrates the project architecture and data flow:
