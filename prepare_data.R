@@ -63,11 +63,11 @@ write_csv(data_final, "data/data.csv")
 slownik_path <- "data/slownikWydzwieku01.csv"
 
 sentiment_dict <- read_delim(
-    slownik_path, 
-    delim = "\t", 
-    col_names = c("word", "pos", "m1", "m2", "m3", "score"),
-    show_col_types = FALSE
-  ) |>
+  slownik_path,
+  delim = "\t",
+  col_names = c("word", "pos", "m1", "m2", "m3", "score"),
+  show_col_types = FALSE
+) |>
   mutate(
     sentiment = case_when(
       score > 0 ~ "positive",
