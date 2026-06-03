@@ -3,7 +3,7 @@
 
 * Project Data Flow Visualization
 
-The following diagram illustrates the purpose and architecture of the project: from downloading raw data, through the preparation process in the ~prepare_data.R~ script, to the final generation of the report in HTML format using RMarkdown.
+The following diagram illustrates the purpose and architecture of the project: from downloading raw data, through the preparation process in the ~prepare_data.R~ script, to the final generation of the report in HTML format using Quarto.
 
 #+begin_src plantuml :file workflow.svg :exports both
 @startuml
@@ -33,9 +33,9 @@ package "Stage 2: Reporting (raport.qmd)" #DDFFDD {
     [Tokenization (tidytext)] --> [Filtering (stop words)]
     [Filtering (stop words)] --> [Sentiment Analysis]
 
-    node "Visualizations (ggplot2)" {
-        [Word Cloud]
-        [Histograms]
+    node "Visualizations" {
+        [Word Cloud (echarts4r)]
+        [Histograms (ggplot2)]
     }
 }
 
@@ -43,25 +43,27 @@ main_csv --> [Tokenization (tidytext)]
 dict_csv --> [Sentiment Analysis]
 stop_csv --> [Filtering (stop words)]
 
-[Sentiment Analysis] --> [Word Cloud]
-[Sentiment Analysis] --> [Histograms]
+[Sentiment Analysis] --> [Word Cloud (echarts4r)]
+[Sentiment Analysis] --> [Histograms (ggplot2)]
+
 
 cloud "Final Report" {
     [raport.html] as final_output
 }
 
-[Word Cloud] --> final_output
-[Histograms] --> final_output
+[Word Cloud (echarts4r)] --> final_output
+[Histograms (ggplot2)] --> final_output
 
 @enduml
 #+end_src
 
 #+RESULTS:
+[[file:workflow.svg]]
 
 * Process Description
 
 1. *Data Initialization*: The script downloads /train/, /test/, and /trial/ datasets from a remote repository.
 2. *Transformation*: Data is cleaned using the ~stringr~ package (removing punctuation, digits, case normalization).
 3. *Saving*: Cleaned data and auxiliary dictionaries are saved in CSV format in the ~data/~ folder.
-4. *Analysis*: The RMarkdown report performs "tidy" tokenization and joins words with the sentiment dictionary.
+4. *Analysis*: The Quarto report performs "tidy" tokenization and joins words with the sentiment dictionary.
 5. *Result*: The user receives an interactive HTML report with a word cloud, where colors represent emotional valence (positive/negative).

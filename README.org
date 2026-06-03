@@ -16,7 +16,7 @@ The following diagram illustrates the project architecture and data flow:
 * Project Structure
 
 - ~prepare_data.R~: R script for downloading, merging, and cleaning raw data.
-- ~raport.qmd~: RMarkdown document for tokenization, sentiment analysis, and visualization.
+- ~raport.qmd~: Quarto document for tokenization, sentiment analysis, and visualization.
 - ~data_flow.org~: Documentation of the data flow and workflow visualization source.
 - ~task.org~: Project requirements and progress tracking.
 - ~data/~: Directory containing processed data files (~data.csv~, ~sentiment_dict.csv~, ~stop_words.csv~).
