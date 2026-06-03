@@ -29,7 +29,7 @@ folder "Local Database (data/)" #FFFFAA {
 [ID/Date/Type Transformation] --> main_csv
 [raw_dict] --> dict_csv
 
-package "Stage 2: Reporting (raport.Rmd)" #DDFFDD {
+package "Stage 2: Reporting (raport.qmd)" #DDFFDD {
     [Tokenization (tidytext)] --> [Filtering (stop words)]
     [Filtering (stop words)] --> [Sentiment Analysis]
 
@@ -57,7 +57,6 @@ cloud "Final Report" {
 #+end_src
 
 #+RESULTS:
-[[file:workflow.svg]]
 
 * Process Description
 

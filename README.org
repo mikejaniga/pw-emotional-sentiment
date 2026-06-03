@@ -16,7 +16,7 @@ The following diagram illustrates the project architecture and data flow:
 * Project Structure
 
 - ~prepare_data.R~: R script for downloading, merging, and cleaning raw data.
-- ~raport.Rmd~: RMarkdown document for tokenization, sentiment analysis, and visualization.
+- ~raport.qmd~: RMarkdown document for tokenization, sentiment analysis, and visualization.
 - ~data_flow.org~: Documentation of the data flow and workflow visualization source.
 - ~task.org~: Project requirements and progress tracking.
 - ~data/~: Directory containing processed data files (~data.csv~, ~sentiment_dict.csv~, ~stop_words.csv~).
@@ -37,14 +37,14 @@ The project uses the following R packages:
    #+end_src
    This will create the necessary files in the ~data/~ directory.
 
-2. *Generate Report*: Render the ~raport.Rmd~ file to generate the final HTML report.
+2. *Generate Report*: Render the ~raport.qmd~ file to generate the final HTML report.
    You can do this in RStudio or using the ~quarto~ or ~rmarkdown~ package:
    #+begin_src bash
-   quarto render raport.Rmd
+   quarto render raport.qmd
    #+end_src
    or
    #+begin_src R
-   rmarkdown::render("raport.Rmd")
+   rmarkdown::render("raport.qmd")
    #+end_src
 
 * Features
