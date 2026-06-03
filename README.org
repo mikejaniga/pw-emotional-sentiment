@@ -27,7 +27,8 @@ The following diagram illustrates the project architecture and data flow:
 The project uses the following R packages:
 - ~tidyverse~ (including ~stringr~, ~lubridate~, ~ggplot2~)
 - ~tidytext~
-- ~ggwordcloud~
+- ~echarts4r~
+- ~ggplotly~
 
 * How to Run
 
